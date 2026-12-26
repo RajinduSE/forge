@@ -68,7 +68,7 @@ install -m 0755 "runc.${ARCH}" /usr/local/sbin/runc
 echo "==> 5/7 kubeadm, kubelet, kubectl from pkgs.k8s.io (${K8S_MINOR})"
 apt-get update -qq
 apt-get install -y -qq apt-transport-https ca-certificates curl gpg jq
-mkdir -p -m 755 /etc/apt/keyrings
+install -d -m 0755 /etc/apt/keyrings
 curl -fsSL "https://pkgs.k8s.io/core:/stable:/${K8S_MINOR}/deb/Release.key" \
   | gpg --dearmor --yes -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/${K8S_MINOR}/deb/ /" \
